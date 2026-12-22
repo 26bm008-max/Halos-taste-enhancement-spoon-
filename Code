@@ -1,0 +1,87 @@
+
+/*
+  Project: Halos Taste Enhancement Spoon
+  Controller: Arduino UNO
+
+  Functions:
+  1. Low mode selection
+  2. Medium mode selection
+  3. High mode selection
+  4. LED mode indication
+
+  Demonstration controller only.
+  No electrical stimulation output.
+*/
+
+const int lowSwitch = 2;
+const int mediumSwitch = 3;
+const int highSwitch = 4;
+
+const int lowLED = 8;
+const int mediumLED = 9;
+const int highLED = 10;
+
+void setup() {
+
+  pinMode(lowSwitch, INPUT_PULLUP);
+  pinMode(mediumSwitch, INPUT_PULLUP);
+  pinMode(highSwitch, INPUT_PULLUP);
+
+  pinMode(lowLED, OUTPUT);
+  pinMode(mediumLED, OUTPUT);
+  pinMode(highLED, OUTPUT);
+
+  Serial.begin(9600);
+
+  Serial.println("Halos Taste Enhancement Spoon");
+  Serial.println("System Started");
+}
+
+void loop() {
+
+  bool lowMode =
+    digitalRead(lowSwitch) == LOW;
+
+  bool mediumMode =
+    digitalRead(mediumSwitch) == LOW;
+
+  bool highMode =
+    digitalRead(highSwitch) == LOW;
+
+  // Turn off all indicators first
+  digitalWrite(lowLED, LOW);
+  digitalWrite(mediumLED, LOW);
+  digitalWrite(highLED, LOW);
+
+  // Low mode
+  if (lowMode && !mediumMode && !highMode) {
+
+    digitalWrite(lowLED, HIGH);
+    Serial.println("LOW MODE SELECTED");
+
+  }
+
+  // Medium mode
+  else if (mediumMode && !lowMode && !highMode) {
+
+    digitalWrite(mediumLED, HIGH);
+    Serial.println("MEDIUM MODE SELECTED");
+
+  }
+
+  // High mode
+  else if (highMode && !lowMode && !mediumMode) {
+
+    digitalWrite(highLED, HIGH);
+    Serial.println("HIGH MODE SELECTED");
+
+  }
+
+  else {
+
+    Serial.println("SYSTEM IDLE");
+
+  }
+
+  delay(100);
+}
